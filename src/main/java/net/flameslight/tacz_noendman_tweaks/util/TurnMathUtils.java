@@ -19,9 +19,10 @@ import java.util.WeakHashMap;
 public final class TurnMathUtils {
 
     /*
-        Per entity: the whole player yaw OutsideVehicleGunTwistLayer left this frame, in radians.
+        Per entity: the whole player yaw OutsideVehicleGunTwistLayer left this frame, in radians. Each entity gets one
+        primitive float slot that is reused every frame.
      */
-    private static final Map<Entity, Float> WHOLE_BODY_YAW = new WeakHashMap<>();
+    private static final Map<Entity, float[]> WHOLE_BODY_YAW = new WeakHashMap<>();
 
     /**
      * Records the whole player yaw OutsideVehicleGunTwistLayer left this frame, for the head turn.
@@ -30,7 +31,9 @@ public final class TurnMathUtils {
      * @param radians the whole player yaw in radians
      */
     public static void setWholeBodyYaw(Entity entity, float radians) {
-        WHOLE_BODY_YAW.put(entity, radians);
+        float[] slot = WHOLE_BODY_YAW.computeIfAbsent(entity, k -> new float[1]);
+
+        slot[0] = radians;
     }
 
     /**
@@ -47,10 +50,11 @@ public final class TurnMathUtils {
             return yaw;
         }
 
-        Float body = WHOLE_BODY_YAW.get(entity);
+        float[] body = WHOLE_BODY_YAW.get(entity);
+
         return body == null
                 ? yaw
-                : yaw + body * Mth.RAD_TO_DEG;
+                : yaw + body[0] * Mth.RAD_TO_DEG;
     }
 
     /**
@@ -287,12 +291,13 @@ public final class TurnMathUtils {
     }
 
     /**
-     * Wraps an angle to the range from -PI to PI.
+     * Wraps an angle to the range from -PI to PI, in float math only: it subtracts the nearest whole number of turns.
+     * The old version took three double precision trig calls (sin, cos and atan2) for the same result.
      *
      * @param radians the angle
      * @return the same angle within -PI to PI
      */
     public static float wrap(float radians) {
-        return (float) Math.atan2(Math.sin(radians), Math.cos(radians));
+        return radians - Mth.TWO_PI * Mth.floor(radians / Mth.TWO_PI + 0.5F);
     }
 }

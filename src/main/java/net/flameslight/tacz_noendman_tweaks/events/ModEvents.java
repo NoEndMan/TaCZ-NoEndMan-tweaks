@@ -2,6 +2,7 @@ package net.flameslight.tacz_noendman_tweaks.events;
 
 import net.flameslight.tacz_noendman_tweaks.TaCZNoEndManTweaks;
 import net.flameslight.tacz_noendman_tweaks.compat.emf.EmfCompat;
+import net.flameslight.tacz_noendman_tweaks.compat.immersiveaircraft.AircraftCompat;
 import net.flameslight.tacz_noendman_tweaks.compat.playeranimator.PlayerAnimatorCompat;
 import net.flameslight.tacz_noendman_tweaks.compat.tacz.TaCZCompat;
 import net.flameslight.tacz_noendman_tweaks.compat.tacz.TaCZEarlyStencil;
@@ -22,8 +23,9 @@ public class ModEvents {
     @SubscribeEvent
     public static void onCommonSetup(FMLCommonSetupEvent event) {
         ModList mods = ModList.get();
-        ModLogger.debug("Integrations: TACZ {}, Entity Model Features {}, Player Animator {}",
-                mods.isLoaded(TaCZCompat.MOD_ID), mods.isLoaded(EmfCompat.MOD_ID), mods.isLoaded(PlayerAnimatorCompat.MOD_ID));
+        ModLogger.debug("Integrations: TACZ {}, Entity Model Features {}, Player Animator {}, Immersive Aircraft {}",
+                mods.isLoaded(TaCZCompat.MOD_ID), mods.isLoaded(EmfCompat.MOD_ID), mods.isLoaded(PlayerAnimatorCompat.MOD_ID),
+                AircraftCompat.LOADED);
     }
 
     /**

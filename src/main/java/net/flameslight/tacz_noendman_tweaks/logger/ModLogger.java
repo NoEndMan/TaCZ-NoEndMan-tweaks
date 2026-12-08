@@ -6,9 +6,7 @@ import org.slf4j.LoggerFactory;
 
 import java.text.MessageFormat;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
-import java.util.function.Supplier;
 
 /**
  * The mod's logger: prefixes every line with the mod's name and prints debug lines only when isDebugMod is on.
@@ -26,9 +24,6 @@ public class ModLogger {
         LOGGER.info(buildMessageLog(message), args);
     }
 
-    /**
-     * Logs a [DEBUG] line at info level, only when isDebugMod is on.
-     */
     public static void debug(String message, Object ... args) {
         if (CommonConfig.isDebugMod())
             LOGGER.info(buildMessageLog("[DEBUG]: " + message), args);
@@ -36,7 +31,6 @@ public class ModLogger {
 
     /**
      * Logs a [DEBUG] line once per game session, only when isDebugMod is on.
-     *
      */
     public static void debugOnce(String message) {
         if (!CommonConfig.isDebugMod())
@@ -59,19 +53,6 @@ public class ModLogger {
         }
 
         LOGGER.info(buildMessageLog("[DEBUG]: " + message));
-    }
-
-    /**
-     * Compares a fast path result with the original code's result and warns when they differ, only when
-     * isDebugMod is on. The original code runs only in debug mode.
-     *
-     */
-    public static void debugVerify(String check, Supplier<?> original, Object fastPath) {
-        if (CommonConfig.isDebugMod()) {
-            Object expected = original.get();
-            if (!Objects.equals(expected, fastPath))
-                LOGGER.warn(buildMessageLog("[DEBUG]: result differs in {}: original {}, fast path {}"), check, expected, fastPath);
-        }
     }
 
     public static void warn(String message, Object ... args) {

@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-08
+### Added
+#### Rotary Gun bullet replacement tweak:
+- With Immersive Aircraft and TaCZ installed, Rotary cannon bullets would be replaced by a TaCZ bullet of a configurable gun 
+(tacz:m249 by default).
+
+#### TaCZ small optimizations:
+- without effecting gameplay:
+1. TaCZ sprint check no longer reads the synced reload state of entities that are not sprinting or are aiming, where
+the result is already known. This was the largest TaCZ cost with many entities nearby.
+2. TaCZ's per-tick update is skipped for idle entities that never held a gun. Players and gun holders are not affected.
+
+### Changed
+#### TaCZ small optimizations:
+- TaCZ cycle task helper check is lighter: it is skipped before TaCZ's tick call when no task is queued, without the
+per-call injection overhead.
+
+#### Upper-body twist tweak:
+- Changed twist math to use better parameter types.
+
+### Removed
+#### TaCZ small optimizations:
+- Faster TaCZ synced entity data lookups and data holder capability lookups: profiling showed they cost more than they
+saved.
+- Lighter TaCZ synced data sending: profiling showed no difference.
+- TaCZ speed modifier check: it slowed down entities holding a gun, and the idle entity skip is now covering that too,
+but without this caveat.
+
 ## [1.0.1] - 2026-11-23
 ### Fixed:
 - Fixed bow aiming animation on vehicles/mounts when the mod apply its whole body turn angle.

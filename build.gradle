@@ -79,6 +79,7 @@ dependencies {
     compileOnly fg.deobf("curse.maven:entity-model-features-844662:${emf_file_id}")
     compileOnly fg.deobf("curse.maven:entity-texture-features-fabric-568563:${etf_file_id}")
     compileOnly fg.deobf("curse.maven:playeranimator-658587:${playeranimator_file_id}")
+    compileOnly fg.deobf("curse.maven:immersive-aircraft-666014:${immersive_aircraft_file_id}")
 }
 
 mixin {
@@ -110,13 +111,4 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-}
-
-// TEMPORARY: leftover Blessfulled sources, excluded until they are deleted.
-sourceSets.main.java {
-    exclude 'net/flameslight/tacz_noendman_tweaks/debug/**'
-    exclude 'net/flameslight/tacz_noendman_tweaks/entity/**'
-    exclude 'net/flameslight/tacz_noendman_tweaks/handlers/PopupTrackingHandler.java'
-    exclude 'net/flameslight/tacz_noendman_tweaks/mixins/**'
-    exclude 'net/flameslight/tacz_noendman_tweaks/registry/**'
 }
