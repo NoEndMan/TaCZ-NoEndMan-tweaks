@@ -1,9 +1,7 @@
 package net.flameslight.tacz_noendman_tweaks.compat.tacz;
 
 import com.tacz.guns.api.entity.IGunOperator;
-import com.tacz.guns.api.entity.ReloadState;
 import com.tacz.guns.api.item.IGun;
-import com.tacz.guns.entity.shooter.ShooterDataHolder;
 import com.tacz.guns.util.time.GunTime;
 import net.flameslight.tacz_noendman_tweaks.logger.ModLogger;
 import net.flameslight.tacz_noendman_tweaks.types.TaczIdleTickState;
@@ -11,9 +9,10 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Decides whether TaCZ's per-tick handler (onTickServerSide, merged into LivingEntity) can be skipped. For an entity
- * that never drew a gun and is not aiming, bolting, crawling or reloading, every run of that handler leaves its synced
- * and saved state unchanged, so it is skipped after one full run. Players and gun holders always run it.
+ * Decides whether TaCZ's per-tick handler (onTickServerSide, merged into LivingEntity) can be skipped. For a non-player
+ * entity that never drew a gun and holds none in its main hand, one full run of that handler brings its TaCZ state to
+ * rest, and later runs leave its synced and saved state unchanged, so it is skipped after that one run. TaCZ's entity
+ * data is not read for this check. Players, gun holders and entities that drew a gun always run it.
  * TaCZMixinPlugin calls shouldSkip from LivingEntity.tick, right before TaCZ's handler call.
  */
 public final class TaCZIdleTickSkip {
@@ -29,17 +28,15 @@ public final class TaCZIdleTickSkip {
             return false;
 
         TaczIdleTickState state = (TaczIdleTickState) entity;
-        ShooterDataHolder data = ((IGunOperator) entity).getDataHolder();
-        boolean idle = data.currentGunItem == null && data.currentGunId == null
-                && !data.isAiming && !data.isBolting && !data.isCrawling
-                && data.reloadStateType == ReloadState.StateType.NOT_RELOADING
-                && !(entity.getMainHandItem().getItem() instanceof IGun);
+        /* The flag first: a field on the entity, already cached, and for a drawn entity it saves the hand check. */
+        boolean gunActive = state.tacz_noendman$hasDrawnGun()
+                || entity.getMainHandItem().getItem() instanceof IGun;
 
-        if (!idle) {
+        if (gunActive) {
             if (state.tacz_noendman$isIdleArmed()) {
                 /* Skipping stops. Refresh the aim timestamp the skipped runs would have written. */
                 state.tacz_noendman$setIdleArmed(false);
-                data.aimingTimestamp = GunTime.nowMillis();
+                ((IGunOperator) entity).getDataHolder().aimingTimestamp = GunTime.nowMillis();
             }
             return false;
         }

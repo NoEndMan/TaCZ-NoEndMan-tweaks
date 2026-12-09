@@ -15,7 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - without effecting gameplay:
 1. TaCZ sprint check no longer reads the synced reload state of entities that are not sprinting or are aiming, where
 the result is already known. This was the largest TaCZ cost with many entities nearby.
-2. TaCZ's per-tick update is skipped for idle entities that never held a gun. Players and gun holders are not affected.
+2. TaCZ's per-tick update is skipped for idle entities that never drew or held a gun, without reading TaCZ's entity
+data for that check. Players and gun holders are not affected.
 
 ### Changed
 #### TaCZ small optimizations:

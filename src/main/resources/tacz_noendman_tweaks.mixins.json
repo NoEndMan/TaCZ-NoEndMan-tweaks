@@ -8,6 +8,7 @@
   "mixins": [
     "tacz.CycleTaskHelperMixin",
     "tacz.LivingEntityAimMixin",
+    "tacz.LivingEntityDrawGunMixin",
     "tacz.LivingEntityIdleTickMixin",
     "tacz.LivingEntitySprintMixin",
     "tacz.TaCZServerTickEventMixin"
