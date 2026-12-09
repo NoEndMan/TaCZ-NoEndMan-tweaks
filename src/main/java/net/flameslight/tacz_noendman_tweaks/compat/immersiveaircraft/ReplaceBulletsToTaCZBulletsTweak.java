@@ -13,7 +13,6 @@ import immersive_aircraft.entity.bullet.BulletEntity;
 import net.flameslight.tacz_noendman_tweaks.config.CommonConfig;
 import net.flameslight.tacz_noendman_tweaks.logger.ModLogger;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +20,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
-import org.apache.logging.log4j.core.jmx.Server;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector2d;
 
@@ -31,7 +29,7 @@ import java.util.Optional;
  * Replaces every Immersive Aircraft bullet, whoever fired it, with a TaCZ bullet of the configured gun when it joins
  * the level. Sounds are not touched. Only loaded when Immersive Aircraft and TaCZ are installed.
  */
-public final class TaczCannonBullets {
+public final class ReplaceBulletsToTaCZBulletsTweak {
 
     /* The gun resolved for the configured id, kept until the id changes. */
     @Nullable

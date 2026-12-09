@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - 2026-12-08
+## [1.1.0] - 2026-12-09
 ### Added
 #### Rotary Gun bullet replacement tweak:
 - With Immersive Aircraft and TaCZ installed, Rotary cannon bullets would be replaced by a TaCZ bullet of a configurable gun 
@@ -23,7 +23,7 @@ the result is already known. This was the largest TaCZ cost with many entities n
 per-call injection overhead.
 
 #### Upper-body twist tweak:
-- Changed twist math to use better parameter types.
+- Changed TurnMathUtils to use better parameter types.
 
 ### Removed
 #### TaCZ small optimizations:

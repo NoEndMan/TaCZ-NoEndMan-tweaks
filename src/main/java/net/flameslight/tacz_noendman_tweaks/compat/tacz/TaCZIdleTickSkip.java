@@ -16,7 +16,7 @@ import net.minecraft.world.entity.player.Player;
  * and saved state unchanged, so it is skipped after one full run. Players and gun holders always run it.
  * TaCZMixinPlugin calls shouldSkip from LivingEntity.tick, right before TaCZ's handler call.
  */
-public final class TaczIdleTickSkip {
+public final class TaCZIdleTickSkip {
 
     /**
      * Tells whether TaCZ's per-tick handler can be skipped for this entity on this tick.

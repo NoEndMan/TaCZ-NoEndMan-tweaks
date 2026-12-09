@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
 /**
- * Gives every living entity the armed flag used by TaczIdleTickSkip. It has no injectors: the call guard around
+ * Gives every living entity the armed flag used by TaCZIdleTickSkip. It has no injectors: the call guard around
  * TaCZ's per-tick handler is added by TaCZMixinPlugin.postApply, which Mixin calls for LivingEntity because this mixin
  * targets it.
  */

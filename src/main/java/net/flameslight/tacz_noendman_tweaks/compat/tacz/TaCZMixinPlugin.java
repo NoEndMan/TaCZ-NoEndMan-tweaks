@@ -57,7 +57,7 @@ public final class TaCZMixinPlugin implements IMixinConfigPlugin {
     /* Mixin renames the handler with a changing prefix, so only the end of its name is fixed. */
     private static final String HANDLER_SUFFIX = "onTickServerSide";
 
-    private static final String HOOK_OWNER = "net/flameslight/tacz_noendman_tweaks/compat/tacz/TaczIdleTickSkip";
+    private static final String HOOK_OWNER = "net/flameslight/tacz_noendman_tweaks/compat/tacz/TaCZIdleTickSkip";
 
     private static final String HOOK_NAME = "shouldSkip";
 
@@ -126,7 +126,7 @@ public final class TaCZMixinPlugin implements IMixinConfigPlugin {
     }
 
     /**
-     * Wraps every call to TaCZ's onTickServerSide handler in "if (!TaczIdleTickSkip.shouldSkip(this)) { ... }".
+     * Wraps every call to TaCZ's onTickServerSide handler in "if (!TaCZIdleTickSkip.shouldSkip(this)) { ... }".
      * TaCZ injects at RETURN of LivingEntity.tick, and Mixin adds one call before each return of the method, so there
      * can be more than one call (Forge's tick has an early return). Each guard sits before that call's new CallbackInfo,
      * so a skipped tick makes no callback object either. All calls are checked before any is changed. When any step
@@ -195,6 +195,7 @@ public final class TaCZMixinPlugin implements IMixinConfigPlugin {
      */
     private static MethodNode findTaczTickHandler(ClassNode target) {
         MethodNode found = null;
+
         for (MethodNode method : target.methods) {
             if (HANDLER_DESC.equals(method.desc) && method.name.endsWith(HANDLER_SUFFIX)
                     && (isMergedFrom(method.visibleAnnotations) || isMergedFrom(method.invisibleAnnotations))) {

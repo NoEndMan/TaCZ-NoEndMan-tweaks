@@ -21,6 +21,6 @@ public final class AircraftCompat {
      */
     public static void registerBulletReplacementTweak() {
         if (LOADED && TaCZCompat.LOADED)
-            MinecraftForge.EVENT_BUS.register(TaczCannonBullets.class);
+            MinecraftForge.EVENT_BUS.register(ReplaceBulletsToTaCZBulletsTweak.class);
     }
 }
