@@ -15,7 +15,8 @@
   ],
   "client": [
     "tacz.client.ClientAttachmentIndexAccessor",
-    "tacz.client.GunDisplayInstanceAccessor"
+    "tacz.client.GunDisplayInstanceAccessor",
+    "tacz.client.ItemInHandLayerGunHandMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -9,7 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 #### Rotary Gun bullet replacement tweak:
 - With Immersive Aircraft and TaCZ installed, Rotary cannon bullets would be replaced by a TaCZ bullet of a configurable gun 
-(tacz:m249 by default).
+(tacz:m249 by default). Tweak applies by default when mod installed on Server side (could be turned off in common config).
+
+#### New fix: Fixed TaCZ guns not rendered when hold by a left-handed player or entities (Yes, that is a thing in vanilla):
+- Fixed TaCZ guns being invisible in <ins>third person</ins> when held by a left-handed mob (like a villager guard) or a player:
+  With the fix, the gun would instead be drawn on the right hand of the entity. Fix applies when mod is installed on Client side.
 
 #### TaCZ small optimizations:
 - without effecting gameplay:
