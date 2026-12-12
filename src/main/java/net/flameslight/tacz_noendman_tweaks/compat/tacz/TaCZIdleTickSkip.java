@@ -12,18 +12,24 @@ import net.minecraft.world.entity.player.Player;
  * Decides whether TaCZ's per-tick handler (onTickServerSide, merged into LivingEntity) can be skipped. For a non-player
  * entity that never drew a gun and holds none in its main hand, one full run of that handler brings its TaCZ state to
  * rest, and later runs leave its synced and saved state unchanged, so it is skipped after that one run. TaCZ's entity
- * data is not read for this check. Players, gun holders and entities that drew a gun always run it.
+ * data is not read for this check. Players, gun holders and entities that drew a gun always run it on the server.
+ * On the client the handler is always skipped: it starts with an isClientSide check and does nothing there.
  * TaCZMixinPlugin calls shouldSkip from LivingEntity.tick, right before TaCZ's handler call.
  */
 public final class TaCZIdleTickSkip {
 
     /**
-     * Tells whether TaCZ's per-tick handler can be skipped for this entity on this tick.
+     * Tells whether TaCZ's per-tick handler can be skipped for this entity on this tick. Always true on the client,
+     * where the handler does nothing.
      *
      * @param entity the ticking living entity
      * @return true when the handler would change nothing
      */
     public static boolean shouldSkip(LivingEntity entity) {
+        /* First, so the client pays one getter and a field read instead of the handler call and its own side check. */
+        if (entity.level().isClientSide)
+            return true;
+
         if (entity instanceof Player)
             return false;
 

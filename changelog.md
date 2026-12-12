@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-09
+### Changed
+#### TaCZ optimizations:
+- without effecting gameplay: TaCZ's per-tick update does nothing on the client, so it is now skipped for every entity on the client before any 
+other check.
+
 ## [1.1.0] - 2026-12-09
 ### Added
 #### Rotary Gun bullet replacement tweak:
@@ -15,7 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed TaCZ guns being invisible in <ins>third person</ins> when held by a left-handed mob (like a villager guard) or a player:
   With the fix, the gun would instead be drawn on the right hand of the entity. Fix applies when mod is installed on Client side.
 
-#### TaCZ small optimizations:
+#### TaCZ optimizations (not so small anymore):
 - without effecting gameplay:
 1. TaCZ sprint check no longer reads the synced reload state of entities that are not sprinting or are aiming, where
 the result is already known. This was the largest TaCZ cost with many entities nearby.
